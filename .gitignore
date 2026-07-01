@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+
+# Database
+database/
+instance/
+*.db
+
+# Uploads
+uploads/
+
+# Reports
+reports/
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db

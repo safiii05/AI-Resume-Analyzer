@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analysis{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4">
+
+        <h1 class="text-center mb-4">
+            📊 AI Resume Analysis Report
+        </h1>
+
+        {% if result %}
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th width="30%">Candidate Name</th>
+                <td>{{ result.candidate_name }}</td>
+            </tr>
+
+            <tr>
+                <th>ATS Score</th>
+                <td>{{ result.ats_score }}%</td>
+            </tr>
+
+            <tr>
+                <th>Resume Strength</th>
+                <td>{{ result.resume_strength }}</td>
+            </tr>
+
+            <tr>
+                <th>Technical Skills</th>
+                <td>
+                    {% if result.technical_skills %}
+                        <ul>
+                        {% for skill in result.technical_skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        No skills detected.
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Soft Skills</th>
+                <td>
+                    {% if result.soft_skills %}
+                        <ul>
+                        {% for skill in result.soft_skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        No soft skills detected.
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Missing Skills</th>
+                <td>
+                    {% if result.missing_skills %}
+                        <ul>
+                        {% for skill in result.missing_skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Recommended Jobs</th>
+                <td>
+                    {% if result.recommended_jobs %}
+                        <ul>
+                        {% for job in result.recommended_jobs %}
+                            <li>
+                                {{ job.role }} -
+                                {{ job.match }}%
+                            </li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        No recommendations.
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Suggestions</th>
+                <td>
+                    {% if result.suggestions %}
+                        <ul>
+                        {% for s in result.suggestions %}
+                            <li>{{ s }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Overall Feedback</th>
+                <td>{{ result.overall_feedback }}</td>
+            </tr>
+
+        </table>
+
+        {% else %}
+
+        <div class="alert alert-danger">
+            No analysis result found.
+        </div>
+
+        {% endif %}
+
+        <div class="text-center mt-4">
+
+            <a href="{{ url_for('upload') }}"
+               class="btn btn-primary">
+
+                Analyze Another Resume
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

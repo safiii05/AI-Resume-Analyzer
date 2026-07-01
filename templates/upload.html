@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg p-4">
+
+                <h2 class="text-center mb-4">
+                    📄 AI Resume Analyzer
+                </h2>
+
+                <form action="{{ url_for('analyze') }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <input
+        type="file"
+        name="resume"
+        class="form-control mb-3"
+        accept=".pdf,.doc,.docx"
+        required>
+
+    <button
+        type="submit"
+        class="btn btn-success w-100">
+        Analyze Resume
+    </button>
+
+</form>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

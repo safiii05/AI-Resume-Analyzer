@@ -1,0 +1,19 @@
+/* DASHBOARD ONLY */
+
+.dashboard-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.dashboard-title {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.dashboard-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
